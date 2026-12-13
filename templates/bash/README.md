@@ -1,5 +1,6 @@
 ---
 name: __NAME__
+date: __DATE__
 language: __LANGUAGE__
 summary: TODO
 ---
@@ -15,13 +16,13 @@ TODO: the manual task this replaces, in one or two sentences.
 ## How to run
 
 ```bash
-bash automations/__DATE__-__SLUG__/script.sh
+bash automations/__SLUG__/script.sh
 ```
 
 Run the tests:
 
 ```bash
-bats automations/__DATE__-__SLUG__
+bats automations/__SLUG__
 ```
 
 ## Example output

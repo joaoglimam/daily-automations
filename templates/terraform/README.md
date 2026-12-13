@@ -1,5 +1,6 @@
 ---
 name: __NAME__
+date: __DATE__
 language: __LANGUAGE__
 summary: TODO
 ---
@@ -15,14 +16,14 @@ TODO: the manual task this replaces, in one or two sentences.
 ## How to run
 
 ```shell
-terraform -chdir=automations/__DATE__-__SLUG__ init
-terraform -chdir=automations/__DATE__-__SLUG__ apply
+terraform -chdir=automations/__SLUG__ init
+terraform -chdir=automations/__SLUG__ apply
 ```
 
 Run the tests:
 
 ```shell
-terraform -chdir=automations/__DATE__-__SLUG__ test
+terraform -chdir=automations/__SLUG__ test
 ```
 
 ## Example output

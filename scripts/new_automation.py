@@ -35,7 +35,7 @@ def create_automation(root: Path, title: str, language: str, day: date) -> Path:
         "__DATE__": day.isoformat(),
         "__LANGUAGE__": LANGUAGES[language],
     }
-    target = root / "automations" / f"{day.isoformat()}-{slug}"
+    target = root / "automations" / slug
     if target.exists():
         raise FileExistsError(f"{target} already exists")
     shutil.copytree(TEMPLATES / language, target, ignore=IGNORED)

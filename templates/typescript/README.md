@@ -1,5 +1,6 @@
 ---
 name: __NAME__
+date: __DATE__
 language: __LANGUAGE__
 summary: TODO
 ---
@@ -15,13 +16,13 @@ TODO: the manual task this replaces, in one or two sentences.
 ## How to run
 
 ```shell
-node automations/__DATE__-__SLUG__/index.ts
+node automations/__SLUG__/index.ts
 ```
 
 Run the tests:
 
 ```shell
-npx vitest run automations/__DATE__-__SLUG__
+npx vitest run automations/__SLUG__
 ```
 
 ## Example output
