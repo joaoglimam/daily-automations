@@ -1,0 +1,34 @@
+# Daily Automations
+
+[![CI](https://github.com/joaoglimam/daily-automations/actions/workflows/ci.yml/badge.svg)](https://github.com/joaoglimam/daily-automations/actions/workflows/ci.yml)
+
+Small, tested DevOps automations, two a day when possible, in six languages: PowerShell, Python,
+TypeScript, Bash, Terraform and Ansible. Each one lives in its own folder with a short README and tests,
+and is merged through a pull request once CI is green. See the [roadmap](ROADMAP.md) for what comes next.
+
+## Index
+
+<!-- INDEX:START -->
+_No automations yet._
+<!-- INDEX:END -->
+
+## Add today's automation
+
+```shell
+python scripts/new_automation.py "Disk Space Report" --lang powershell
+python scripts/build_index.py
+```
+
+## Local setup
+
+```shell
+python -m venv .venv
+# Windows: .venv\Scripts\Activate.ps1, Linux and macOS: source .venv/bin/activate
+pip install -r requirements-dev.txt
+npm ci
+python -m pytest
+```
+
+## License
+
+[MIT](LICENSE)
