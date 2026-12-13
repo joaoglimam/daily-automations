@@ -1,0 +1,21 @@
+# Dependencies and caches
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Terraform
+.terraform/
+*.tfstate*
+
+# Test output
+testResults.xml
+ci-sample/
+
+# Local only
+.claude/settings.local.json
+_setup/
+CLAUDE.md
+docs/design.md
+docs/plans/
