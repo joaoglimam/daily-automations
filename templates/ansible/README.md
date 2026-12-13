@@ -1,5 +1,6 @@
 ---
 name: __NAME__
+date: __DATE__
 language: __LANGUAGE__
 summary: TODO
 ---
@@ -15,13 +16,13 @@ TODO: the manual task this replaces, in one or two sentences.
 ## How to run
 
 ```bash
-ansible-playbook -i automations/__DATE__-__SLUG__/inventory.ini automations/__DATE__-__SLUG__/playbook.yml
+ansible-playbook -i automations/__SLUG__/inventory.ini automations/__SLUG__/playbook.yml
 ```
 
 Run the tests:
 
 ```bash
-ansible-playbook -i automations/__DATE__-__SLUG__/inventory.ini automations/__DATE__-__SLUG__/playbook.yml --syntax-check
+ansible-playbook -i automations/__SLUG__/inventory.ini automations/__SLUG__/playbook.yml --syntax-check
 ```
 
 ## Example output

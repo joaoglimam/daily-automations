@@ -30,11 +30,12 @@ def test_slugify_empty_raises(title: str) -> None:
 
 def test_creates_folder_with_filled_readme(tmp_path: Path) -> None:
     folder = create_automation(tmp_path, "Disk Space Report", "powershell", DAY)
-    assert folder == tmp_path / "automations" / "2026-12-14-disk-space-report"
+    assert folder == tmp_path / "automations" / "disk-space-report"
     assert folder.joinpath("script.ps1").is_file()
     readme = folder.joinpath("README.md").read_text(encoding="utf-8")
     assert parse_front_matter(readme, folder.name) == {
         "name": "Disk Space Report",
+        "date": "2026-12-14",
         "language": "PowerShell",
         "summary": "TODO",
     }
@@ -60,7 +61,7 @@ def test_existing_folder_not_overwritten(tmp_path: Path) -> None:
     folder = create_automation(tmp_path, "Demo", "python", DAY)
     folder.joinpath("main.py").write_text("# edited\n", encoding="utf-8")
     with pytest.raises(FileExistsError):
-        create_automation(tmp_path, "Demo", "python", DAY)
+        create_automation(tmp_path, "Demo", "python", date(2026, 12, 15))
     assert folder.joinpath("main.py").read_text(encoding="utf-8") == "# edited\n"
 
 
@@ -72,7 +73,7 @@ def test_unknown_language_raises(tmp_path: Path) -> None:
 def test_root_option_writes_elsewhere(tmp_path: Path) -> None:
     args = ["Demo", "--lang", "bash", "--date", "2000-01-01", "--root", str(tmp_path)]
     assert main(args) == 0
-    assert (tmp_path / "automations" / "2000-01-01-demo" / "script.sh").is_file()
+    assert (tmp_path / "automations" / "demo" / "script.sh").is_file()
 
 
 def test_cli_reports_existing_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -16,8 +16,8 @@ LANGUAGES = {
     "terraform": "Terraform",
     "ansible": "Ansible",
 }
-KEYS = ("name", "language", "summary")
-FOLDER_PATTERN = re.compile(r"^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)$")
+KEYS = ("name", "date", "language", "summary")
+SLUG_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 START = "<!-- INDEX:START -->"
 END = "<!-- INDEX:END -->"
 
@@ -33,7 +33,6 @@ class Automation:
     name: str
     language: str
     summary: str
-    folder: str
 
 
 def parse_front_matter(text: str, source: str) -> dict[str, str]:
@@ -57,23 +56,20 @@ def parse_front_matter(text: str, source: str) -> dict[str, str]:
 
 
 def load_automation(path: Path) -> Automation:
-    match = FOLDER_PATTERN.match(path.name)
-    if not match:
-        raise MetadataError(f"{path.name}: folder name must look like YYYY-MM-DD-slug")
-    day, slug = match.groups()
-    try:
-        date.fromisoformat(day)
-    except ValueError as error:
-        raise MetadataError(f"{path.name}: '{day}' is not a valid date") from error
-
+    if not SLUG_PATTERN.fullmatch(path.name):
+        raise MetadataError(f"{path.name}: folder name must be lowercase kebab-case")
     readme = path / "README.md"
     if not readme.is_file():
         raise MetadataError(f"{path.name}: missing README.md")
     # utf-8-sig also accepts the BOM that some Windows editors add.
     values = parse_front_matter(readme.read_text(encoding="utf-8-sig"), path.name)
+    try:
+        date.fromisoformat(values["date"])
+    except ValueError as error:
+        raise MetadataError(f"{path.name}: '{values['date']}' is not a valid date") from error
     if values["language"] not in LANGUAGES.values():
         raise MetadataError(f"{path.name}: unknown language '{values['language']}'")
-    return Automation(date=day, slug=slug, folder=path.name, **values)
+    return Automation(slug=path.name, **values)
 
 
 def load_automations(root: Path) -> list[Automation]:
@@ -96,7 +92,7 @@ def render_table(items: list[Automation]) -> str:
         return "_No automations yet._"
     rows = ["| Date | Automation | Language | What it does |", "|---|---|---|---|"]
     for item in items:
-        link = f"[{escape_cell(item.name)}](automations/{item.folder}/)"
+        link = f"[{escape_cell(item.name)}](automations/{item.slug}/)"
         rows.append(f"| {item.date} | {link} | {item.language} | {escape_cell(item.summary)} |")
     return "\n".join(rows)
 

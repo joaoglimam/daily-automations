@@ -1,5 +1,6 @@
 ---
 name: __NAME__
+date: __DATE__
 language: __LANGUAGE__
 summary: TODO
 ---
@@ -15,13 +16,13 @@ TODO: the manual task this replaces, in one or two sentences.
 ## How to run
 
 ```shell
-python automations/__DATE__-__SLUG__/main.py
+python automations/__SLUG__/main.py
 ```
 
 Run the tests:
 
 ```shell
-python -m pytest automations/__DATE__-__SLUG__
+python -m pytest automations/__SLUG__
 ```
 
 ## Example output
