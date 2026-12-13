@@ -1,0 +1,16 @@
+---
+- name: Greet from __SLUG__
+  hosts: local
+  gather_facts: false
+  vars:
+    greeting: Hello from __SLUG__
+  tasks:
+    - name: Show the greeting
+      ansible.builtin.debug:
+        var: greeting
+
+    - name: Write the greeting to a file
+      ansible.builtin.copy:
+        content: "{{ greeting }}\n"
+        dest: /tmp/__SLUG__.txt
+        mode: "0644"
