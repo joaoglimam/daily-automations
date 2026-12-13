@@ -9,7 +9,9 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 ## Index
 
 <!-- INDEX:START -->
-_No automations yet._
+| Date | Automation | Language | What it does |
+|---|---|---|---|
+| 2026-12-13 | [Disk Space Report](automations/disk-space-report/) | PowerShell | Lists drives whose free space is below a threshold (default 15%). |
 <!-- INDEX:END -->
 
 ## Add today's automation
