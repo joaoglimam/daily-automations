@@ -1,0 +1,8 @@
+# Managed by Terraform. Manual changes will be overwritten.
+%{ for group, names in groups ~}
+
+[${group}]
+%{ for name in names ~}
+${name} ansible_host=${hosts[name].address}
+%{ endfor ~}
+%{ endfor ~}
