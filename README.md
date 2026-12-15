@@ -11,6 +11,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 <!-- INDEX:START -->
 | Date | Automation | Language | What it does |
 |---|---|---|---|
+| 2026-12-15 | [Base Packages](automations/base-packages/) | Ansible | Installs a list of base packages on the target host from a vars file. |
 | 2026-12-15 | [Folder Backup Rotate](automations/folder-backup-rotate/) | Bash | Creates a timestamped tar.gz of a folder and keeps only the last N backups. |
 | 2026-12-15 | [Local File Inventory](automations/local-file-inventory/) | Terraform | Generates an Ansible inventory file from input variables using the local provider. |
 | 2026-12-13 | [Disk Space Report](automations/disk-space-report/) | PowerShell | Lists drives whose free space is below a threshold (default 15%). |
