@@ -47,7 +47,7 @@ changed: [localhost]
 TASK [Verify that every package is installed] **********************
 ok: [localhost] => {
     "changed": false,
-    "msg": "Installed: curl, git, htop, jq, tree, unzip"
+    "msg": "Installed: curl, git, htop, jq, ncdu, tree, unzip"
 }
 
 PLAY RECAP *********************************************************

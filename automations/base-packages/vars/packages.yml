@@ -4,5 +4,6 @@ base_packages:
   - git
   - htop
   - jq
+  - ncdu
   - tree
   - unzip
