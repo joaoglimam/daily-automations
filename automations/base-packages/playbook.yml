@@ -1,0 +1,36 @@
+---
+- name: Install the base packages
+  hosts: base
+  gather_facts: true
+  vars_files:
+    - vars/packages.yml
+  tasks:
+    - name: Check the operating system and the package list
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['os_family'] == 'Debian'
+          - base_packages | length > 0
+          - base_packages | reject('match', '^[a-z0-9][a-z0-9+.-]+$') | length == 0
+        fail_msg: This playbook needs Debian or Ubuntu and a list of valid package names in base_packages.
+        quiet: true
+
+    - name: Install the packages
+      ansible.builtin.apt:
+        name: "{{ base_packages }}"
+        state: present
+        install_recommends: false
+        update_cache: true
+        cache_valid_time: 3600
+      become: true
+
+    - name: Read the installed packages
+      ansible.builtin.package_facts:
+        manager: apt
+
+    # In check mode nothing was installed, so there is nothing to verify.
+    - name: Verify that every package is installed
+      ansible.builtin.assert:
+        that: base_packages | difference(ansible_facts['packages'] | list) | length == 0
+        fail_msg: "Not installed: {{ base_packages | difference(ansible_facts['packages'] | list) | join(', ') }}"
+        success_msg: "Installed: {{ base_packages | join(', ') }}"
+      when: not ansible_check_mode
