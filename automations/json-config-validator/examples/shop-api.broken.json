@@ -1,0 +1,8 @@
+{
+  "service": "Shop API",
+  "environment": "prod",
+  "port": 80800,
+  "replica": 1,
+  "database": { "host": "db.prod.example.com", "port": "5432", "name": "shop" },
+  "features": ["login", 42]
+}
