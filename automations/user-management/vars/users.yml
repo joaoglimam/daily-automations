@@ -1,0 +1,25 @@
+---
+# Fake example accounts. Nothing here belongs to a real system.
+
+# Groups to create before the users. Every group in a user's list must be here.
+managed_groups:
+  - ops
+  - developers
+
+# state: present creates or updates the user; absent removes it with its home folder.
+# groups is the complete list of extra groups: groups not listed are taken away.
+managed_users:
+  - name: deploy
+    state: present
+    comment: Deployment account
+    groups: [ops]
+  - name: alice
+    state: present
+    comment: Alice Example
+    groups: [developers, ops]
+  - name: backupsvc
+    state: present
+    comment: Backup service account
+    shell: /usr/sbin/nologin
+  - name: olduser
+    state: absent

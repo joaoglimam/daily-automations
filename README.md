@@ -13,6 +13,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 |---|---|---|---|
 | 2026-12-20 | [Naming Module](automations/naming-module/) | Terraform | Reusable module that builds consistent resource names (prefix-env-random) with input validation. |
 | 2026-12-20 | [Port Checker](automations/port-checker/) | Bash | Checks host:port pairs with a timeout and prints an open/closed table. |
+| 2026-12-20 | [User Management](automations/user-management/) | Ansible | Creates or removes users from a vars list, with a handler on change. |
 | 2026-12-16 | [Semver Bump](automations/semver-bump/) | TypeScript | Bumps major/minor/patch in a version string or package.json. |
 | 2026-12-16 | [URL Check Retry](automations/url-check-retry/) | Python | Checks a list of URLs with retry and backoff; exits non-zero if any stays down. |
 | 2026-12-15 | [Base Packages](automations/base-packages/) | Ansible | Installs a list of base packages on the target host from a vars file. |
