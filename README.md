@@ -11,6 +11,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 <!-- INDEX:START -->
 | Date | Automation | Language | What it does |
 |---|---|---|---|
+| 2026-12-20 | [CSV to JSON](automations/csv-to-json/) | PowerShell | Converts a CSV file to JSON, with optional column filtering. |
 | 2026-12-20 | [Naming Module](automations/naming-module/) | Terraform | Reusable module that builds consistent resource names (prefix-env-random) with input validation. |
 | 2026-12-20 | [Port Checker](automations/port-checker/) | Bash | Checks host:port pairs with a timeout and prints an open/closed table. |
 | 2026-12-20 | [User Management](automations/user-management/) | Ansible | Creates or removes users from a vars list, with a handler on change. |
