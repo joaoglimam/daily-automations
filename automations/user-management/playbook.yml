@@ -1,0 +1,90 @@
+---
+- name: Manage local users from a vars list
+  hosts: servers
+  gather_facts: true
+  vars_files:
+    - vars/users.yml
+  vars:
+    # Accounts this playbook must never remove.
+    protected_users: [root, "{{ ansible_facts['user_id'] }}"]
+    users_present: "{{ managed_users | selectattr('state', 'equalto', 'present') | list }}"
+    users_absent: "{{ managed_users | selectattr('state', 'equalto', 'absent') | map(attribute='name') | list }}"
+  tasks:
+    - name: Check the user list before changing anything
+      ansible.builtin.assert:
+        that:
+          - managed_users | length > 0
+          - managed_users | map(attribute='name') | reject('match', '^[a-z_][a-z0-9_-]{0,31}$') | length == 0
+          - managed_users | map(attribute='name') | unique | length == managed_users | length
+          - managed_users | map(attribute='state', default='') | reject('in', ['present', 'absent']) | length == 0
+          - users_absent | intersect(protected_users) | length == 0
+          - users_present | map(attribute='groups', default=[]) | flatten | difference(managed_groups) | length == 0
+        fail_msg: >-
+          Every user needs a valid unique name and state present or absent, groups must be listed in
+          managed_groups, and {{ protected_users | join(' and ') }} can never be removed.
+        quiet: true
+
+    - name: Create the groups
+      ansible.builtin.group:
+        name: "{{ item }}"
+        state: present
+      loop: "{{ managed_groups }}"
+      become: true
+
+    - name: Create or update the present users
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        comment: "{{ item.comment | default(omit) }}"
+        shell: "{{ item.shell | default('/bin/bash') }}"
+        groups: "{{ item.groups | default([]) }}"
+        append: false
+        create_home: true
+        state: present
+      loop: "{{ managed_users }}"
+      loop_control:
+        label: "{{ item.name }}"
+      when: item.state == 'present'
+      register: users_created
+      notify: Write the audit log
+      become: true
+
+    - name: Remove the absent users and their home folders
+      ansible.builtin.user:
+        name: "{{ item.name }}"
+        state: absent
+        remove: true
+      loop: "{{ managed_users }}"
+      loop_control:
+        label: "{{ item.name }}"
+      when: item.state == 'absent'
+      register: users_removed
+      notify: Write the audit log
+      become: true
+
+    - name: Read the user database
+      ansible.builtin.getent:
+        database: passwd
+
+    # In check mode nothing was changed, so there is nothing to verify.
+    - name: Verify the users on the host
+      ansible.builtin.assert:
+        that:
+          - users_present | map(attribute='name') | difference(ansible_facts['getent_passwd'] | list) | length == 0
+          - users_absent | intersect(ansible_facts['getent_passwd'] | list) | length == 0
+        fail_msg: The users on the host do not match vars/users.yml.
+        success_msg: "Present: {{ users_present | map(attribute='name') | join(', ') }}. Absent: {{ users_absent | join(', ') }}."
+      when: not ansible_check_mode
+
+  handlers:
+    # Runs once at the end of the play, and only when a user really changed.
+    - name: Write the audit log
+      ansible.builtin.lineinfile:
+        path: /var/log/user-management.log
+        line: >-
+          {{ now(utc=true).strftime('%Y-%m-%dT%H:%M:%SZ') }}
+          changed: {{ (users_created.results + users_removed.results) | selectattr('changed') | map(attribute='item.name') | join(', ') }}
+        create: true
+        owner: root
+        group: root
+        mode: "0640"
+      become: true
