@@ -24,6 +24,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 | 2026-12-24 | [REST API Paginator](automations/rest-api-paginator/) | PowerShell | Fetches all pages of a public REST API (GitHub public repos) and exports to CSV. |
 | 2026-12-24 | [Scheduled Task From JSON](automations/scheduled-task-from-json/) | PowerShell | Registers or updates a Windows scheduled task from a JSON definition (idempotent). |
 | 2026-12-24 | [Structured Logger](automations/structured-logger/) | PowerShell | PowerShell module with Write-StructuredLog, levels, JSON lines and size-based rotation. |
+| 2026-12-24 | [System Health Snapshot](automations/system-health-snapshot/) | Python | Captures CPU, memory and disk usage into a JSON snapshot. |
 | 2026-12-24 | [Templated Config](automations/templated-config/) | Ansible | Renders an app config from a Jinja2 template with per-environment variables. |
 | 2026-12-24 | [YAML Driven Files](automations/yaml-driven-files/) | Terraform | Reads a YAML file with yamldecode and creates one env file per service with for_each. |
 | 2026-12-20 | [CSV to JSON](automations/csv-to-json/) | PowerShell | Converts a CSV file to JSON, with optional column filtering. |
