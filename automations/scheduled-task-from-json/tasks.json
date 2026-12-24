@@ -1,0 +1,22 @@
+[
+  {
+    "name": "DailyDiskReport",
+    "path": "\\DailyAutomations\\",
+    "description": "Writes the disk space report every morning.",
+    "action": {
+      "execute": "pwsh.exe",
+      "arguments": "-NoProfile -File C:\\Scripts\\disk-space-report.ps1",
+      "workingDirectory": "C:\\Scripts"
+    },
+    "trigger": { "type": "Daily", "at": "06:30" },
+    "enabled": true
+  },
+  {
+    "name": "WeeklyLogCleanup",
+    "path": "\\DailyAutomations\\",
+    "description": "Removes old log files on weekend nights.",
+    "action": { "execute": "pwsh.exe", "arguments": "-NoProfile -File C:\\Scripts\\cleanup.ps1" },
+    "trigger": { "type": "Weekly", "at": "23:00", "daysOfWeek": ["Saturday", "Sunday"] },
+    "enabled": false
+  }
+]
