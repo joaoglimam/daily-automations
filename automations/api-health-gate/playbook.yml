@@ -1,0 +1,74 @@
+---
+- name: Start a fake health endpoint (demo only)
+  hosts: gate
+  gather_facts: false
+  tasks:
+    - name: Serve the demo files from a local folder
+      when: health_gate_demo | bool
+      block:
+        - name: Create the demo folder
+          ansible.builtin.file:
+            path: "{{ health_demo_dir }}"
+            state: directory
+            mode: "0755"
+
+        - name: Copy the fake health answer
+          ansible.builtin.copy:
+            src: files/health.json
+            dest: "{{ health_demo_dir }}/health.json"
+            mode: "0644"
+
+        # async + poll: 0 starts the server in the background and moves on; Ansible stops it
+        # after 45 seconds. If a server from an earlier run still holds the port, this one
+        # exits and the old one answers.
+        - name: Start a small HTTP server in the background
+          ansible.builtin.command:
+            cmd: "{{ ansible_playbook_python }} -m http.server {{ health_demo_port }} --bind 127.0.0.1"
+            chdir: "{{ health_demo_dir }}"
+          async: 45
+          poll: 0
+          changed_when: false
+
+        - name: Wait until the server listens
+          ansible.builtin.wait_for:
+            host: 127.0.0.1
+            port: "{{ health_demo_port }}"
+            timeout: 10
+
+- name: Gate on the API health
+  hosts: gate
+  gather_facts: false
+  tasks:
+    - name: Check the health endpoint
+      block:
+        # failed_when decides what "healthy" means: HTTP 200 is not enough, the body must agree.
+        - name: Call the health endpoint
+          ansible.builtin.uri:
+            url: "{{ health_url }}"
+            method: GET
+            return_content: true
+            status_code: [200, 500, 503]
+            timeout: "{{ health_timeout }}"
+          register: health
+          failed_when: >-
+            health.status != 200
+            or (health.json | default({})).status | default('') != health_expected_status
+          until: health is succeeded
+          retries: "{{ health_retries }}"
+          delay: "{{ health_delay }}"
+
+      rescue:
+        - name: Stop the play and say which checks failed
+          ansible.builtin.fail:
+            msg: >-
+              {{ health_url }} is not healthy after {{ health_retries }} tries:
+              HTTP {{ health.status | default('no answer') }},
+              status {{ (health.json | default({})).status | default('missing') }},
+              failing checks: {{ ((health.json | default({})).checks | default({})) | dict2items
+                                 | rejectattr('value', 'equalto', 'ok') | map(attribute='key') | join(', ') or 'none listed' }}.
+
+    - name: Report the healthy API
+      ansible.builtin.debug:
+        msg: >-
+          {{ health_url }} is healthy (HTTP {{ health.status }}, version {{ health.json.version | default('unknown') }},
+          checks: {{ health.json.checks | default({}) | dict2items | map(attribute='key') | join(', ') }}).

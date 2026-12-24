@@ -11,6 +11,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 <!-- INDEX:START -->
 | Date | Automation | Language | What it does |
 |---|---|---|---|
+| 2026-12-24 | [API Health Gate](automations/api-health-gate/) | Ansible | Calls a health endpoint with the uri module and fails the play if unhealthy. |
 | 2026-12-24 | [Bash Script Template](automations/bash-script-template/) | Bash | Production-ready script template with usage, getopts, logging, trap and cleanup. |
 | 2026-12-24 | [Endpoint Latency Table](automations/endpoint-latency-table/) | Bash | Hits a list of endpoints with curl and prints status code and latency. |
 | 2026-12-24 | [GitHub Repo Stats](automations/github-repo-stats/) | TypeScript | Prints stars, forks and open issues for a list of public repos. |

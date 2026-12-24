@@ -1,0 +1,15 @@
+---
+# The endpoint to gate on. It must answer HTTP 200 with JSON like {"status": "ok", "checks": {...}}.
+health_url: http://127.0.0.1:18080/health.json
+health_expected_status: ok
+
+# A service that just started may need a few seconds: try this many times, this many seconds apart.
+health_retries: 5
+health_delay: 2
+health_timeout: 5
+
+# Start a fake local endpoint first, so the playbook runs anywhere (CI included).
+# Set to false when health_url points to a real service.
+health_gate_demo: true
+health_demo_dir: /tmp/api-health-gate-demo
+health_demo_port: 18080
