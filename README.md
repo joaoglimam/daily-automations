@@ -11,6 +11,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 <!-- INDEX:START -->
 | Date | Automation | Language | What it does |
 |---|---|---|---|
+| 2026-12-24 | [Bash Script Template](automations/bash-script-template/) | Bash | Production-ready script template with usage, getopts, logging, trap and cleanup. |
 | 2026-12-24 | [Log Analyzer CLI](automations/log-analyzer-cli/) | Python | CLI with subcommands that shows top errors and an error-rate timeline from logs. |
 | 2026-12-24 | [Markdown Link Checker](automations/markdown-link-checker/) | TypeScript | Finds broken relative links in Markdown files; exit code 1 on failures. |
 | 2026-12-24 | [Structured Logger](automations/structured-logger/) | PowerShell | PowerShell module with Write-StructuredLog, levels, JSON lines and size-based rotation. |
