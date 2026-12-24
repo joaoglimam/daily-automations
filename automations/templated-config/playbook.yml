@@ -1,0 +1,44 @@
+---
+- name: Render the app config for each environment
+  hosts: all
+  gather_facts: false
+  vars:
+    config_dir: "{{ config_root }}/{{ app_env }}"
+  tasks:
+    - name: Check the variables before rendering
+      ansible.builtin.assert:
+        that:
+          - app_env is defined and app_env in group_names
+          - db_host is defined and db_host | length > 0
+          - log_level in ['debug', 'info', 'warning', 'error']
+          - workers | int > 0
+          - app_port | int > 0 and app_port | int < 65536
+          - db_port | int > 0 and db_port | int < 65536
+          - feature_flags is mapping
+        fail_msg: >-
+          {{ inventory_hostname }}: app_env must match the host's group, db_host is required,
+          log_level must be debug, info, warning or error, and workers and ports must be valid numbers.
+        quiet: true
+
+    - name: Create the config folder
+      ansible.builtin.file:
+        path: "{{ config_dir }}"
+        state: directory
+        mode: "0755"
+
+    # validate runs on a temporary copy, so a broken file never replaces the current one.
+    - name: Render app.ini from the template
+      ansible.builtin.template:
+        src: templates/app.ini.j2
+        dest: "{{ config_dir }}/app.ini"
+        mode: "0644"
+        validate: >-
+          {{ ansible_playbook_python }} -c
+          "import configparser, sys; configparser.ConfigParser().read(sys.argv[1], encoding='utf-8') or sys.exit(1)" %s
+      notify: Show the new config
+
+  handlers:
+    # Runs only for the environments whose file changed.
+    - name: Show the new config
+      ansible.builtin.debug:
+        msg: "{{ app_env }}: {{ config_dir }}/app.ini was updated (log_level={{ log_level }}, workers={{ workers }})."

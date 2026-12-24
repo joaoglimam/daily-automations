@@ -11,6 +11,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 <!-- INDEX:START -->
 | Date | Automation | Language | What it does |
 |---|---|---|---|
+| 2026-12-24 | [Templated Config](automations/templated-config/) | Ansible | Renders an app config from a Jinja2 template with per-environment variables. |
 | 2026-12-24 | [YAML Driven Files](automations/yaml-driven-files/) | Terraform | Reads a YAML file with yamldecode and creates one env file per service with for_each. |
 | 2026-12-20 | [CSV to JSON](automations/csv-to-json/) | PowerShell | Converts a CSV file to JSON, with optional column filtering. |
 | 2026-12-20 | [jq JSON Report](automations/jq-json-report/) | Bash | Turns a JSON array into a readable summary table using jq. |

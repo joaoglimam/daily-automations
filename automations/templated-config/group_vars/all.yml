@@ -1,0 +1,14 @@
+---
+# Defaults for every environment. A group file (dev.yml, prod.yml) overrides any of them.
+app_name: inventory-api
+app_port: 8080
+log_level: info
+workers: 2
+db_port: 5432
+db_pool_size: 5
+feature_flags:
+  new_dashboard: false
+  audit_log: true
+
+# Where the rendered files go. Git ignores the rendered folder.
+config_root: "{{ playbook_dir }}/rendered"
