@@ -32,6 +32,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 | 2026-12-24 | [System Health Snapshot](automations/system-health-snapshot/) | Python | Captures CPU, memory and disk usage into a JSON snapshot. |
 | 2026-12-24 | [Systemd Timer Service](automations/systemd-timer-service/) | Ansible | Deploys a script as a systemd service with a timer. |
 | 2026-12-24 | [Templated Config](automations/templated-config/) | Ansible | Renders an app config from a Jinja2 template with per-environment variables. |
+| 2026-12-24 | [Typed Env Config](automations/typed-env-config/) | TypeScript | Loads config from environment variables with typed validation and redacted logging. |
 | 2026-12-24 | [YAML Driven Files](automations/yaml-driven-files/) | Terraform | Reads a YAML file with yamldecode and creates one env file per service with for_each. |
 | 2026-12-20 | [CSV to JSON](automations/csv-to-json/) | PowerShell | Converts a CSV file to JSON, with optional column filtering. |
 | 2026-12-20 | [jq JSON Report](automations/jq-json-report/) | Bash | Turns a JSON array into a readable summary table using jq. |
