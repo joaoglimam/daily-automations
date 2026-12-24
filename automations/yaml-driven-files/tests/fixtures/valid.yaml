@@ -1,0 +1,9 @@
+# test-only values
+services:
+  worker:
+    queue: jobs
+    replicas: 2
+  api:
+    port: 8080
+    log_level: info
+    debug: false

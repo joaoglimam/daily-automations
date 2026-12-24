@@ -1,0 +1,9 @@
+# Fake services, example values only.
+services:
+  api:
+    port: 8080
+    log_level: info
+    debug: false
+  worker:
+    queue: jobs
+    replicas: 2
