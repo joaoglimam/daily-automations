@@ -1,0 +1,3 @@
+services:
+  "Bad Name":
+    port: 8080
