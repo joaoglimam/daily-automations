@@ -12,6 +12,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 | Date | Automation | Language | What it does |
 |---|---|---|---|
 | 2026-12-24 | [Bash Script Template](automations/bash-script-template/) | Bash | Production-ready script template with usage, getopts, logging, trap and cleanup. |
+| 2026-12-24 | [GitHub Repo Stats](automations/github-repo-stats/) | TypeScript | Prints stars, forks and open issues for a list of public repos. |
 | 2026-12-24 | [Holiday Deploy Guard](automations/holiday-deploy-guard/) | Python | Checks a public holidays API and blocks a deploy (exit 1) on holidays. |
 | 2026-12-24 | [Host Smoke Tests](automations/host-smoke-tests/) | Ansible | Verifies a host's state (files, services, ports) with assert, stat and wait_for. |
 | 2026-12-24 | [Log Analyzer CLI](automations/log-analyzer-cli/) | Python | CLI with subcommands that shows top errors and an error-rate timeline from logs. |
