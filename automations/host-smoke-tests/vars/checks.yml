@@ -1,0 +1,22 @@
+---
+# Example baseline for an Ubuntu host. Edit it to describe your own servers.
+
+# type is file or directory; mode and owner are optional.
+smoke_files:
+  - { path: /etc/passwd, type: file, mode: "0644", owner: root }
+  - { path: /etc/shadow, type: file, owner: root }
+  - { path: /tmp, type: directory, mode: "1777", owner: root }
+
+# systemd unit names that must be running.
+smoke_services_running:
+  - systemd-journald.service
+  - systemd-resolved.service
+
+# Ports that must answer, and ports that must not (a listening telnet is a finding).
+smoke_ports_open:
+  - { host: 127.0.0.53, port: 53, name: DNS stub resolver }
+smoke_ports_closed:
+  - { host: 127.0.0.1, port: 23, name: telnet }
+
+# Seconds to wait for each port.
+smoke_port_timeout: 3
