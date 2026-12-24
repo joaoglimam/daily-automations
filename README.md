@@ -16,6 +16,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 | 2026-12-24 | [GitHub Repo Stats](automations/github-repo-stats/) | TypeScript | Prints stars, forks and open issues for a list of public repos. |
 | 2026-12-24 | [Holiday Deploy Guard](automations/holiday-deploy-guard/) | Python | Checks a public holidays API and blocks a deploy (exit 1) on holidays. |
 | 2026-12-24 | [Host Smoke Tests](automations/host-smoke-tests/) | Ansible | Verifies a host's state (files, services, ports) with assert, stat and wait_for. |
+| 2026-12-24 | [HTTP IP Allowlist](automations/http-ip-allowlist/) | Terraform | Pulls GitHub's published IP ranges with the http data source and writes an allowlist file. |
 | 2026-12-24 | [Log Analyzer CLI](automations/log-analyzer-cli/) | Python | CLI with subcommands that shows top errors and an error-rate timeline from logs. |
 | 2026-12-24 | [Markdown Link Checker](automations/markdown-link-checker/) | TypeScript | Finds broken relative links in Markdown files; exit code 1 on failures. |
 | 2026-12-24 | [Module With Tests](automations/module-with-tests/) | Terraform | Small subnet-planning module covered by native terraform test files that assert its outputs. |
