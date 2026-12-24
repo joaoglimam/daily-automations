@@ -13,6 +13,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 |---|---|---|---|
 | 2026-12-24 | [API Health Gate](automations/api-health-gate/) | Ansible | Calls a health endpoint with the uri module and fails the play if unhealthy. |
 | 2026-12-24 | [Bash Script Template](automations/bash-script-template/) | Bash | Production-ready script template with usage, getopts, logging, trap and cleanup. |
+| 2026-12-24 | [Cert Expiry Checker](automations/cert-expiry-checker/) | Python | Checks TLS certificate expiry for a list of hosts and warns under N days. |
 | 2026-12-24 | [Cron Installer](automations/cron-installer/) | Bash | Adds or updates a cron entry without creating duplicates. |
 | 2026-12-24 | [Docker Nginx](automations/docker-nginx/) | Terraform | Runs an nginx container with a port mapping using the docker provider. |
 | 2026-12-24 | [Endpoint Latency Table](automations/endpoint-latency-table/) | Bash | Hits a list of endpoints with curl and prints status code and latency. |
