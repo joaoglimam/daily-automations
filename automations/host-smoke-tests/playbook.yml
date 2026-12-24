@@ -1,0 +1,88 @@
+---
+# Read-only: every task only looks at the host, so the play is safe on production and in --check mode.
+- name: Smoke test the host against a baseline
+  hosts: targets
+  gather_facts: false
+  vars_files:
+    - vars/checks.yml
+  tasks:
+    - name: Read the files and folders
+      ansible.builtin.stat:
+        path: "{{ item.path }}"
+        get_checksum: false
+      loop: "{{ smoke_files }}"
+      loop_control:
+        label: "{{ item.path }}"
+      register: file_checks
+
+    # assert stops at the first false condition, so later ones can rely on stat.exists.
+    - name: Check type, mode and owner
+      ansible.builtin.assert:
+        that:
+          - item.stat.exists
+          - item.stat.isdir if item.item.type == 'directory' else item.stat.isreg
+          - item.item.mode is not defined or item.stat.mode == item.item.mode
+          - item.item.owner is not defined or item.stat.pw_name == item.item.owner
+        fail_msg: >-
+          {{ item.item.path }} should be a {{ item.item.type }}
+          {{- ' with mode ' ~ item.item.mode if item.item.mode is defined }}
+          {{- ' owned by ' ~ item.item.owner if item.item.owner is defined }}.
+        quiet: true
+      loop: "{{ file_checks.results }}"
+      loop_control:
+        label: "{{ item.item.path }}"
+
+    # check_mode: true compares /tmp with the wanted state and reports drift without fixing it.
+    - name: Check that /tmp would need no change (drift check)
+      ansible.builtin.file:
+        path: /tmp
+        state: directory
+        mode: "1777"
+      check_mode: true
+      register: tmp_drift
+
+    - name: Fail when /tmp drifted
+      ansible.builtin.assert:
+        that: not tmp_drift.changed
+        fail_msg: /tmp is not a world-writable folder with the sticky bit (mode 1777).
+        quiet: true
+
+    - name: Read the services
+      ansible.builtin.service_facts:
+
+    - name: Check the services are running
+      ansible.builtin.assert:
+        that:
+          - item in ansible_facts.services
+          - ansible_facts.services[item].state == 'running'
+        fail_msg: "{{ item }} is {{ ansible_facts.services[item].state | default('not installed') }}, expected running."
+        quiet: true
+      loop: "{{ smoke_services_running }}"
+
+    - name: Check the ports that must answer
+      ansible.builtin.wait_for:
+        host: "{{ item.host }}"
+        port: "{{ item.port }}"
+        state: started
+        timeout: "{{ smoke_port_timeout }}"
+        msg: "{{ item.name }} ({{ item.host }}:{{ item.port }}) does not answer."
+      loop: "{{ smoke_ports_open }}"
+      loop_control:
+        label: "{{ item.name }} {{ item.host }}:{{ item.port }}"
+
+    - name: Check the ports that must be closed
+      ansible.builtin.wait_for:
+        host: "{{ item.host }}"
+        port: "{{ item.port }}"
+        state: stopped
+        timeout: "{{ smoke_port_timeout }}"
+        msg: "{{ item.name }} ({{ item.host }}:{{ item.port }}) is listening and should not be."
+      loop: "{{ smoke_ports_closed }}"
+      loop_control:
+        label: "{{ item.name }} {{ item.host }}:{{ item.port }}"
+
+    - name: Report the result
+      ansible.builtin.debug:
+        msg: >-
+          All checks passed: {{ smoke_files | length }} paths, {{ smoke_services_running | length }} services,
+          {{ smoke_ports_open | length }} open and {{ smoke_ports_closed | length }} closed ports.
