@@ -1,0 +1,16 @@
+---
+# The job: a unit name, what it runs and when.
+job_name: disk-usage-log
+job_description: Log the disk usage of / and warn when it is high
+job_script_src: files/disk-usage-log.sh
+job_script_dest: /usr/local/bin/disk-usage-log.sh
+
+# systemd calendar syntax: "*:0/15" is every 15 minutes, "daily" is at midnight,
+# "Mon..Fri 06:30" is weekdays at 06:30. Check one with: systemd-analyze calendar "*:0/15"
+job_schedule: "*:0/15"
+# Spread the start a little, so many servers do not run the job at the same second.
+job_random_delay: 60s
+
+# Passed to the script as environment variables.
+job_environment:
+  DISK_WARN_PERCENT: "85"

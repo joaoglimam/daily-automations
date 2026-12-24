@@ -1,0 +1,16 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description={{ job_description }}
+
+[Service]
+Type=oneshot
+ExecStart={{ job_script_dest }}
+{% for name, value in job_environment | dictsort %}
+Environment={{ name }}={{ value }}
+{% endfor %}
+# Least privilege: a throwaway user, a read-only system and no way to gain rights.
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes

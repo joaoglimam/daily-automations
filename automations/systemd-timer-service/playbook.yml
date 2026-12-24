@@ -1,0 +1,73 @@
+---
+- name: Deploy a script as a systemd service with a timer
+  hosts: servers
+  gather_facts: false
+  become: true
+  vars:
+    unit_dir: /etc/systemd/system
+  tasks:
+    - name: Check the job settings
+      ansible.builtin.assert:
+        that:
+          - job_name is match('^[a-z0-9][a-z0-9-]*$')
+          - job_schedule | length > 0
+          - job_script_dest is match('^/')
+        fail_msg: job_name must be lowercase letters, digits and -, job_schedule cannot be empty, job_script_dest must be an absolute path.
+        quiet: true
+
+    - name: Install the script
+      ansible.builtin.copy:
+        src: "{{ job_script_src }}"
+        dest: "{{ job_script_dest }}"
+        owner: root
+        group: root
+        mode: "0755"
+      notify: Restart the timer
+
+    - name: Install the service and timer units
+      ansible.builtin.template:
+        src: "templates/job.{{ item }}.j2"
+        dest: "{{ unit_dir }}/{{ job_name }}.{{ item }}"
+        owner: root
+        group: root
+        mode: "0644"
+      loop: [service, timer]
+      notify:
+        - Reload systemd
+        - Restart the timer
+
+    # systemd must read the new unit files before it can enable them.
+    - name: Run the handlers now
+      ansible.builtin.meta: flush_handlers
+
+    - name: Enable and start the timer
+      ansible.builtin.systemd_service:
+        name: "{{ job_name }}.timer"
+        enabled: true
+        state: started
+
+    - name: Check the unit files with systemd-analyze
+      ansible.builtin.command: systemd-analyze verify {{ unit_dir }}/{{ job_name }}.service {{ unit_dir }}/{{ job_name }}.timer
+      changed_when: false
+
+    - name: Read the timer state
+      ansible.builtin.systemd_service:
+        name: "{{ job_name }}.timer"
+      register: timer
+
+    - name: Check that the timer is active
+      ansible.builtin.assert:
+        that: timer.status.ActiveState == 'active'
+        fail_msg: "{{ job_name }}.timer is {{ timer.status.ActiveState }}, expected active."
+        success_msg: "{{ job_name }}.timer is active; next run: {{ timer.status.NextElapseUSecRealtime | default('see systemctl list-timers') }}."
+
+  handlers:
+    # Handlers run in the order they are written here, so the reload comes first.
+    - name: Reload systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+
+    - name: Restart the timer
+      ansible.builtin.systemd_service:
+        name: "{{ job_name }}.timer"
+        state: restarted
