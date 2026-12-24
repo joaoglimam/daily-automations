@@ -1,0 +1,1 @@
+{"status": "ok", "version": "1.4.2", "checks": {"database": "ok", "cache": "ok", "queue": "ok"}}
