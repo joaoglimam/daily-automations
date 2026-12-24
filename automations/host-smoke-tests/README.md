@@ -58,7 +58,7 @@ ok: [localhost] => {
 }
 
 PLAY RECAP *********************************************************
-localhost : ok=10  changed=0  unreachable=0  failed=0  skipped=0
+localhost : ok=9   changed=0  unreachable=0  failed=0  skipped=0
 ```
 
 A failing check names the problem:
