@@ -12,6 +12,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 | Date | Automation | Language | What it does |
 |---|---|---|---|
 | 2026-12-24 | [Log Analyzer CLI](automations/log-analyzer-cli/) | Python | CLI with subcommands that shows top errors and an error-rate timeline from logs. |
+| 2026-12-24 | [Markdown Link Checker](automations/markdown-link-checker/) | TypeScript | Finds broken relative links in Markdown files; exit code 1 on failures. |
 | 2026-12-24 | [Structured Logger](automations/structured-logger/) | PowerShell | PowerShell module with Write-StructuredLog, levels, JSON lines and size-based rotation. |
 | 2026-12-24 | [Templated Config](automations/templated-config/) | Ansible | Renders an app config from a Jinja2 template with per-environment variables. |
 | 2026-12-24 | [YAML Driven Files](automations/yaml-driven-files/) | Terraform | Reads a YAML file with yamldecode and creates one env file per service with for_each. |
