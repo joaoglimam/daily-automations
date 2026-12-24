@@ -1,0 +1,12 @@
+{{ ansible_managed | comment }}
+[Unit]
+Description=Run {{ job_name }} on schedule ({{ job_schedule }})
+
+[Timer]
+OnCalendar={{ job_schedule }}
+RandomizedDelaySec={{ job_random_delay }}
+# Run at boot if the machine was off at the scheduled time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
