@@ -26,6 +26,7 @@ and is merged through a pull request once CI is green. See the [roadmap](ROADMAP
 | 2026-12-24 | [Parallel Command Runner](automations/parallel-command-runner/) | TypeScript | Runs commands in parallel with a concurrency limit and collects exit codes. |
 | 2026-12-24 | [REST API Paginator](automations/rest-api-paginator/) | PowerShell | Fetches all pages of a public REST API (GitHub public repos) and exports to CSV. |
 | 2026-12-24 | [Scheduled Task From JSON](automations/scheduled-task-from-json/) | PowerShell | Registers or updates a Windows scheduled task from a JSON definition (idempotent). |
+| 2026-12-24 | [Secret Scanner](automations/secret-scanner/) | PowerShell | Scans files for secret-like patterns (keys, tokens, passwords) and reports findings. |
 | 2026-12-24 | [Structured Logger](automations/structured-logger/) | PowerShell | PowerShell module with Write-StructuredLog, levels, JSON lines and size-based rotation. |
 | 2026-12-24 | [System Health Snapshot](automations/system-health-snapshot/) | Python | Captures CPU, memory and disk usage into a JSON snapshot. |
 | 2026-12-24 | [Systemd Timer Service](automations/systemd-timer-service/) | Ansible | Deploys a script as a systemd service with a timer. |
