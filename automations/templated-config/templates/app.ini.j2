@@ -1,0 +1,17 @@
+{{ ansible_managed | comment }}
+[app]
+name = {{ app_name }}
+environment = {{ app_env }}
+port = {{ app_port }}
+log_level = {{ log_level }}
+workers = {{ workers }}
+
+[database]
+host = {{ db_host }}
+port = {{ db_port }}
+pool_size = {{ db_pool_size }}
+
+[features]
+{% for flag, enabled in feature_flags | dictsort %}
+{{ flag }} = {{ enabled | bool | lower }}
+{% endfor %}

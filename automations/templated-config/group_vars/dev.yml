@@ -1,0 +1,8 @@
+---
+# Fake values for the dev environment.
+app_env: dev
+log_level: debug
+db_host: db.dev.example.com
+feature_flags:
+  new_dashboard: true
+  audit_log: true

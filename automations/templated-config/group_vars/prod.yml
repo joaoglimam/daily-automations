@@ -1,0 +1,6 @@
+---
+# Fake values for the prod environment.
+app_env: prod
+workers: 8
+db_host: db.prod.example.com
+db_pool_size: 20
