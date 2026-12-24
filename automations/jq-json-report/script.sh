@@ -96,7 +96,11 @@ main() {
   if [[ -n "$count_by" && (-n "$sort" || -n "$fields") ]]; then
     usage_error "--count-by cannot be used with --sort or --fields"
   fi
-  command -v jq >/dev/null || usage_error "jq is required (https://jqlang.org)"
+  # Only builtins here: without jq on the PATH, other tools such as cat may be missing too.
+  if ! command -v jq >/dev/null; then
+    echo "error: jq is required (https://jqlang.org)" >&2
+    exit 2
+  fi
   if [[ -n "$file" && ! -f "$file" ]]; then
     usage_error "file not found: $file"
   fi
