@@ -1,5 +1,8 @@
 #!/usr/bin/env bats
 
+# run --separate-stderr needs bats 1.5.
+bats_require_minimum_version 1.5.0
+
 setup() {
   SCRIPT="$BATS_TEST_DIRNAME/script.sh"
   # Every test gets its own TMPDIR, so it can check that nothing is left behind.
@@ -61,8 +64,9 @@ temp_is_empty() {
 
 @test "cleans up and exits with 143 when terminated" {
   mkfifo "$BATS_TEST_TMPDIR/slow"
-  bash "$SCRIPT" "$BATS_TEST_TMPDIR/slow" 2>"$BATS_TEST_TMPDIR/stderr" &
-  local pid=$!
+  # 3>&-: bats reserves file descriptor 3, and a background job must not keep it open.
+  bash "$SCRIPT" "$BATS_TEST_TMPDIR/slow" 2>"$BATS_TEST_TMPDIR/stderr" 3>&- &
+  local pid=$! fd
   # Wait until the script has created its work folder and blocks on the pipe.
   for _ in $(seq 50); do
     [ -n "$(ls -A "$TMPDIR")" ] && break
@@ -73,8 +77,8 @@ temp_is_empty() {
   # the reader sees end of file. Read-write opens never block, even with no reader yet.
   for _ in $(seq 50); do
     kill -0 "$pid" 2>/dev/null || break
-    exec 3<>"$BATS_TEST_TMPDIR/slow"
-    exec 3>&-
+    exec {fd}<>"$BATS_TEST_TMPDIR/slow"
+    exec {fd}>&-
     sleep 0.1
   done
   local status=0
